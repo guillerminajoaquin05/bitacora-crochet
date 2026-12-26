@@ -674,7 +674,7 @@ function refresh(){ // llegó algo nuevo: nunca se toca un formulario abierto
 /* Sin Claude (el archivo abierto desde la carpeta): muestra la copia de copia/datos.js y guarda el avance en este navegador */
 async function local(){
   if(window.claude)return null;
-  await new Promise((ok,no)=>{const s=document.createElement('script');s.src='copia/datos.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+  await new Promise((ok,no)=>{const s=document.createElement('script');s.src='copia/datos.js?'+Date.now();s.onload=ok;s.onerror=no;document.head.append(s)});
   if(!window.COPIA)return null;
   let pr={};try{pr=JSON.parse(localStorage.getItem('crochet-avance-local'))||{}}catch{}
   document.documentElement.classList.add('copia');
