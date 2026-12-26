@@ -202,12 +202,13 @@ p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
 /* copia en la compu */
 .aviso{background:var(--mustard);color:#2b1510;padding:10px 16px;text-align:center;font-size:16px}.aviso a{color:inherit;font-weight:700}
 .copia #del,.copia #stick,.copia #arr,.copia #undoD,.copia a[href="#nuevo"],.copia a[href^="#editar"]{display:none!important}
+.pasos{margin:0;padding-left:24px;display:grid;gap:10px}
 /* formulario */
 form{max-width:760px!important;padding-block:32px 40px;display:grid;gap:34px}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:16px}
 legend{padding:0;margin-bottom:14px;font:400 25px/1.1 Caprasimo,Georgia,serif}
 .f{display:grid;gap:5px}.f>label,.lab{font-weight:700}.hint{color:var(--soft);font-size:15px}
-input[type=text],input[type=search],select,textarea{width:100%;min-height:48px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:9px 13px}
+input[type=text],input[type=search],input[type=password],select,textarea{width:100%;min-height:48px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:9px 13px}
 textarea{field-sizing:content;min-height:104px;resize:vertical;display:block}.long{min-height:190px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
 .thumbs{display:flex;flex-wrap:wrap;gap:14px;margin-block:6px 8px}.thumbs[hidden]{display:none}.th{width:132px;display:grid;gap:4px;justify-items:start;align-content:start;font-size:15px}.th img{width:132px;height:132px;object-fit:cover;border-radius:10px;background:var(--plum)}.th b{padding-block:4px}
@@ -261,7 +262,7 @@ const prog=id=>join(join(progress[id],fly[id]),pend[id]);
 let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)}
 function ask(title,text,yes){return new Promise(ok=>{const d=$('ask');$('askT').textContent=title;$('askP').textContent=text;$('askY').textContent=yes;
   let r=false;$('askY').onclick=()=>{r=true;d.close()};$('askN').onclick=()=>d.close();d.onclose=()=>ok(r);d.showModal()})}
-function why(e){return e?.code==='quota_exceeded'?'El espacio está lleno. Elimina algún proyecto y vuelve a guardar.':'No se pudo guardar. Revisa tu conexión y vuelve a intentarlo.'}
+function why(e){return e?.code==='llave'?'GitHub no aceptó la llave de este dispositivo. Tu texto queda guardado aquí; pon una llave nueva y vuelve a guardar.':e?.code==='quota_exceeded'?'El espacio está lleno. Elimina algún proyecto y vuelve a guardar.':'No se pudo guardar. Revisa tu conexión y vuelve a intentarlo.'}
 const store={get(){try{return JSON.parse(localStorage.getItem('crochet-borrador'))}catch{return null}},set(v){try{v?localStorage.setItem('crochet-borrador',JSON.stringify(v)):localStorage.removeItem('crochet-borrador')}catch{}}};
 const route=()=>location.hash.slice(1);
 const find=id=>projects.find(p=>p.id===id);
@@ -273,7 +274,7 @@ const picture=p=>p.photo?`<img src="${blob(p.photo)}" alt="${esc(p.name)}" loadi
 
 /* ---------- tablero ---------- */
 let pins=[],hidden=[],editing=false;
-const blob=id=>window.COPIA?'copia/fotos/'+(COPIA.fotos[id]||''):'/_blob/'+encodeURIComponent(id);
+const blob=id=>window.COPIA?nuevas[id]||(COPIA.fotos[id]?'copia/fotos/'+COPIA.fotos[id]:RAW+'fotos/'+encodeURIComponent(id)):'/_blob/'+encodeURIComponent(id);
 const yarnBall=`<circle r="34" fill="#d8433f"/><g fill="none" stroke="#8f2329" stroke-width="3" stroke-linecap="round"><path d="M-31 -12Q0 -38 28 -18M-33 0Q-4 -28 33 -5M-10 32Q-34 8 -22 -25M2 34Q-22 8 -10 -32M14 31Q34 14 26 -20"/></g>`;
 const face=`<circle cx="-11" cy="2" r="4" fill="#33190f"/><circle cx="11" cy="2" r="4" fill="#33190f"/><path d="M-6 10Q0 16 6 10" fill="none" stroke="#33190f" stroke-width="3" stroke-linecap="round"/><circle cx="-19" cy="10" r="4.5" fill="#ff9a8c"/><circle cx="19" cy="10" r="4.5" fill="#ff9a8c"/>`;
 function calendar(){
@@ -336,7 +337,7 @@ function list(){
   const msg=projects.length?(hit.length?'':'<div class="paper"><h2>Ningún proyecto coincide</h2><p>Prueba con otra palabra o mira todas las categorías.</p><button class="btn" id="clr">Ver todos</button></div>')
     :`<div class="paper">${granny(3,state==='ready'?1:.35)}${state==='ready'?'<h2>Tu primer proyecto va aquí</h2><p>Sube la foto de algo que hayas tejido y anota cómo se hace.</p><a class="btn" href="#nuevo">Agregar proyecto</a>'
       :state==='loading'?'<p>Abriendo tu bitácora…</p>':state==='slow'?'<h2>La bitácora tarda en responder</h2><p>Revisa tu conexión. Tus proyectos aparecerán aquí en cuanto vuelva.</p>'
-      :'<h2>No se pudo abrir la bitácora</h2><p>Entra con tu cuenta de Claude y vuelve a abrir esta página.</p>'}</div>`;
+      :'<h2>No se pudo abrir la bitácora</h2><p>Revisa tu conexión y vuelve a abrir esta página.</p>'}</div>`;
   // se van alternando: un proyecto, algo tuyo, un adorno
   const P=hit.map(card),M=filtering?[]:pins.map(pinned),D=filtering?[]:DECO.filter(d=>!hidden.includes(d[0])).map(d=>`<div class="it w${d[1]}" data-deco="${d[0]}">${editing?d[2]().replace(/<\/div>$/,'<div class="ctl"><button data-do="hide">Quitar</button></div></div>'):d[2]()}</div>`);
   let out='';for(let i=0;i<Math.max(P.length,M.length,D.length);i++)out+=(P[i]||'')+(D[i]||'')+(M[i]||'');
@@ -369,7 +370,7 @@ $('pinN').onclick=()=>$('pinD').close();
 $('pinG').onsubmit=async e=>{
   e.preventDefault();const f=$('pinF').files[0],text=$('pinT').value.trim(),bad=m=>{$('pinE').textContent=m;$('pinE').hidden=false};
   if(!f&&!text)return bad('Elige una imagen o escribe una nota.');
-  if(!db)return bad('El tablero no está conectado. Entra con tu cuenta de Claude.');
+  if(!db)return bad('El tablero no está conectado. Revisa tu conexión y vuelve a abrir la página.');
   $('pinY').disabled=true;$('pinE').hidden=true;let up='';
   try{
     if(f){let b;try{b=await shrink(f,900,'image/webp')}catch{bad('No se pudo leer esa imagen. Prueba con JPG o PNG.');return}up=(await assets.upload(b)).id}
@@ -432,7 +433,7 @@ addEventListener('keydown',e=>{const bk=app.querySelector('.book');if(!bk||$('as
 
 function detail(id){
   const p=find(id);
-  if(!p){app.innerHTML=back+`<main class="msg" style="padding-top:48px">${state==='loading'?'<p>Abriendo el proyecto…</p>':state==='ready'?'<h2>Este proyecto ya no está</h2><p>Puede que lo hayas eliminado desde otro dispositivo.</p>':'<h2>No se pudo abrir el proyecto</h2><p>Revisa tu conexión y tu sesión de Claude.</p>'}</main>`;return}
+  if(!p){app.innerHTML=back+`<main class="msg" style="padding-top:48px">${state==='loading'?'<p>Abriendo el proyecto…</p>':state==='ready'?'<h2>Este proyecto ya no está</h2><p>Puede que lo hayas eliminado desde otro dispositivo.</p>':'<h2>No se pudo abrir el proyecto</h2><p>Revisa tu conexión y vuelve a abrir esta página.</p>'}</main>`;return}
   const mats=[['Gancho',p.hook],['Hilos y colores',p.yarns],['Otros materiales',p.other]].filter(x=>x[1]);
   const links=lines(p.links),has=allSteps(p).length;
   const linkList=links.length?`<ul>${links.map(l=>{const u=safeLink(l);return`<li>${u?`<a href="${esc(u.href)}" target="_blank" rel="noopener">${esc(l)}</a>`:esc(l)}</li>`}).join('')}</ul>`:'',
@@ -511,7 +512,7 @@ async function flush(id){
   sending[id]=false;
 }
 async function remove(p){
-  if(!await ask(`¿Eliminar «${p.name}»?`,'Se borran las fotos, las instrucciones y el avance. No se puede deshacer.','Eliminar'))return;
+  if(!await ask(`¿Eliminar «${p.name}»?`,'Se quitan de la página las fotos, las instrucciones y el avance. No se puede deshacer.','Eliminar'))return;
   try{await db.doc('projects/'+p.id).delete()}catch{toast('No se pudo eliminar. Vuelve a intentarlo.');return}
   projects=projects.filter(x=>x.id!==p.id);location.hash='inicio';toast('Proyecto eliminado');
   db.doc('progress/'+p.id).delete().catch(()=>{});pics(p).forEach(x=>assets?.delete(x).catch(()=>{}));
@@ -577,7 +578,7 @@ function toSteps(text,old=[]){
 async function save(p,d){
   if(busy)return;
   $('nameE').hidden=!!d.name.trim();if(!d.name.trim()){$('name').focus();return}
-  if(!db){fail('La bitácora no está conectada. Entra con tu cuenta de Claude; tu texto queda guardado en este dispositivo.');return}
+  if(!db){fail('La bitácora no está conectada. Revisa tu conexión; tu texto queda guardado en este dispositivo.');return}
   busy=true;$('save').disabled=true;$('save').textContent='Guardando…';$('saveE').hidden=true;
   const id=p?.id||newId(),up=[];
   try{
@@ -592,7 +593,7 @@ async function save(p,d){
   }catch(e){
     up.forEach(x=>assets.delete(x).catch(()=>{}));busy=false;if(!$('save'))return;
     $('save').disabled=false;$('save').textContent='Guardar proyecto';
-    fail(e?.photo&&e.code!=='quota_exceeded'?'No se pudieron subir las fotos. Revisa tu conexión y vuelve a guardar.':e?.code==='invalid_argument'?'El proyecto es demasiado largo para guardarse. Divídelo en dos.':why(e));
+    fail(e?.photo&&e.code!=='quota_exceeded'&&e.code!=='llave'?'No se pudieron subir las fotos. Revisa tu conexión y vuelve a guardar.':e?.code==='invalid_argument'?'El proyecto es demasiado largo para guardarse. Divídelo en dos.':why(e));
   }
 }
 
@@ -664,24 +665,114 @@ async function show(){
 /* ---------- navegación y datos ---------- */
 function swap(){
   const r=route();
-  if(r==='nuevo')form();else if(r.startsWith('editar-'))form(r.slice(7));else if(r.startsWith('p-'))detail(r.slice(2));else home();
+  if(r==='activar')activar();else if(r==='nuevo')form();else if(r.startsWith('editar-'))form(r.slice(7));else if(r.startsWith('p-'))detail(r.slice(2));else home();
   if(shown!==r){scrollTo(0,0);shown=r}
 }
 function refresh(){ // llegó algo nuevo: nunca se toca un formulario abierto
   if($('form'))return;
   if($('list'))list();else{const y=scrollY;swap();scrollTo(0,y)}
 }
-/* Sin Claude (el archivo abierto desde la carpeta): muestra la copia de copia/datos.js y guarda el avance en este navegador */
+/* Sin Claude: los datos viven en la rama "datos" del repositorio de GitHub.
+   Cualquiera los lee; con la llave (guardada solo en este dispositivo) cada cambio se guarda solo. */
+const REPO='guillerminajoaquin05/bitacora-crochet',RAMA='datos',API='https://api.github.com/repos/'+REPO+'/contents/',RAW='https://raw.githubusercontent.com/'+REPO+'/'+RAMA+'/',ARCH='bitacora.json';
+const YO={name:'guillerminajoaquin05',email:'288344046+guillerminajoaquin05@users.noreply.github.com'};
+const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const clon=o=>JSON.parse(JSON.stringify(o));
+const a64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const de64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const entera=d=>({projects:{},progress:{},pins:{},board:{},...d});
+async function gh(ruta,op={},llave=lee('crochet-llave','')){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);let r;
+  try{r=await fetch(API+ruta+(op.method?'':'?ref='+RAMA),{...op,cache:'no-store',signal:c.signal,headers:{Accept:'application/vnd.github+json',...(llave?{Authorization:'Bearer '+llave}:{})}})}finally{clearTimeout(t)}
+  if(!r.ok)throw Object.assign(new Error('GitHub '+r.status),{status:r.status,code:r.status===401||r.status===403||r.status===404&&op.method?'llave':''});return r.json();
+}
+const manda=(ruta,b64,sha,msg,llave)=>gh(ruta,{method:'PUT',body:JSON.stringify({message:msg,content:b64,branch:RAMA,...(sha?{sha}:{}),author:YO,committer:YO})},llave);
+/* Quien solo mira: si GitHub no responde, usa la copia que viene con la página */
+async function publica(){
+  try{return entera(JSON.parse(de64((await gh(ARCH,{},'')).content)))}catch{}
+  try{const r=await fetch(RAW+ARCH,{cache:'no-store'});if(r.ok)return entera(await r.json())}catch{}
+  return entera({projects:COPIA.projects});
+}
+function aviso(h){document.querySelector('.aviso')?.remove();app.insertAdjacentHTML('beforebegin',`<div class="aviso">${h}</div>`)}
 async function local(){
   if(window.claude)return null;
   await new Promise((ok,no)=>{const s=document.createElement('script');s.src='copia/datos.js?'+Date.now();s.onload=ok;s.onerror=no;document.head.append(s)});
   if(!window.COPIA)return null;
-  let pr={};try{pr=JSON.parse(localStorage.getItem('crochet-avance-local'))||{}}catch{}
+  if(lee('crochet-llave','')){
+    try{return await duena()}catch(e){
+      if(e.code==='llave'){aviso('GitHub ya no acepta la llave de este dispositivo. <a href="#activar">Poner una nueva</a>');return mirar(true)}
+      aviso('No hay conexión con GitHub, así que ahora no puedes editar. <a href="">Reintentar</a>');return mirar(true);
+    }
+  }
+  return mirar();
+}
+const vista=o=>({docs:Object.entries(o).map(([id,d])=>({id,data:()=>clon(d)})),empty:false,metadata:{fromCache:false}});
+async function mirar(callado){
   document.documentElement.classList.add('copia');
-  app.insertAdjacentHTML('beforebegin',`<div class="aviso">El avance que marques queda en este dispositivo. Para agregar o editar proyectos, abre <a href="${esc(COPIA.enlace)}">tu bitácora en Claude</a>.</div>`);
+  if(!callado)aviso('El avance que marques queda en este dispositivo. ¿Es tu bitácora? <a href="#activar">Activar la edición</a>');
   if(/^#(nuevo|editar-)/.test(location.hash))location.hash='inicio';
-  const snap=o=>({docs:Object.entries(o).map(([id,d])=>({id,data:()=>d})),empty:false,metadata:{fromCache:false}}),data={projects:COPIA.projects,progress:pr,pins:{}};
-  return{collection:c=>({onSnapshot:f=>f(snap(data[c]))}),doc:p=>{const id=p.split('/')[1],put=async d=>{pr[id]=join(pr[id],d);localStorage.setItem('crochet-avance-local',JSON.stringify(pr))};return{onSnapshot:f=>f({data:()=>null}),set:put,update:put}}};
+  const R=await publica(),pr=lee('crochet-avance-local',{});
+  return{collection:c=>({onSnapshot:f=>f(vista(c==='progress'?pr:R[c]))}),doc:p=>{const id=p.split('/')[1],put=async d=>{pr[id]=join(pr[id],d);localStorage.setItem('crochet-avance-local',JSON.stringify(pr))};return{onSnapshot:f=>f({data:()=>R.board[id]}),set:put,update:put}}};
+}
+/* GitHub rechaza dos guardados a la vez: se reintenta */
+const insiste=async f=>{for(let i=0;;i++)try{return await f()}catch(e){if(e.status!==409||i>3)throw e;await new Promise(r=>setTimeout(r,400*(i+1)))}};
+const nuevas={}; // fotos recién subidas, visibles sin esperar a GitHub
+async function duena(){
+  let base,R,sha,cola=[],yendo=false;const oyen=[];
+  const trae=async()=>{const j=await gh(ARCH);return[entera(JSON.parse(de64(j.content))),j.sha]};
+  const pon=(D,o)=>{const c=D[o.c]??={};if(o.k==='delete')delete c[o.id];else if(o.k==='set')c[o.id]=clon(o.d);else c[o.id]=o.c==='progress'?join(c[o.id],clon(o.d)):{...c[o.id],...clon(o.d)}};
+  const rehace=()=>{R=clon(base);cola.forEach(o=>pon(R,o))};
+  const avisa=()=>oyen.forEach(o=>{const s=o.lee(),j=JSON.stringify(s);if(j!==o.j){o.j=j;o.f(o.id?{data:()=>s&&clon(s)}:vista(s))}});
+  [base,sha]=await trae();R=clon(base);
+  async function guarda(){
+    if(yendo)return;yendo=true;
+    while(cola.length){
+      const lote=[...cola];
+      try{
+        for(let i=0;;i++){
+          const D=clon(base);lote.forEach(o=>pon(D,o));
+          try{const r=await manda(ARCH,a64(new TextEncoder().encode(JSON.stringify(D,null,1))),sha,'Guardar cambios');base=D;sha=r.content.sha;break}
+          catch(e){if((e.status!==409&&e.status!==422)||i>3)throw e;await new Promise(r=>setTimeout(r,300*(i+1)));[base,sha]=await trae()} // otro dispositivo guardó antes: se suman los dos cambios
+        }
+        cola=cola.filter(o=>!lote.includes(o));rehace();lote.forEach(o=>o.ok());
+      }catch(e){cola=cola.filter(o=>!lote.includes(o));rehace();lote.forEach(o=>o.no(e));if(e.code==='llave')aviso('GitHub no aceptó la llave de este dispositivo. <a href="#activar">Poner una nueva</a>')}
+      avisa();
+    }
+    yendo=false;
+  }
+  const op=(k,p,d)=>new Promise((ok,no)=>{const[c,id]=p.split('/'),o={k,c,id,d,ok,no};cola.push(o);pon(R,o);guarda()});
+  const mira=async()=>{if(document.hidden||yendo||cola.length)return;try{const[b,s]=await trae();if(!yendo&&!cola.length&&s!==sha){base=b;sha=s;rehace();avisa()}}catch{}};
+  addEventListener('visibilitychange',mira);setInterval(mira,45000);
+  addEventListener('beforeunload',e=>{if(cola.length)e.preventDefault()});
+  assets={async upload(b){const id=newId()+({'image/webp':'.webp','image/png':'.png'}[b.type]||'.jpg');const d=a64(new Uint8Array(await b.arrayBuffer()));await insiste(()=>manda('fotos/'+id,d,'','Agregar foto'));nuevas[id]=URL.createObjectURL(b);return{id}},
+    async delete(id){if(COPIA.fotos[id])return;const j=await gh('fotos/'+id);await insiste(()=>gh('fotos/'+id,{method:'DELETE',body:JSON.stringify({message:'Quitar foto',sha:j.sha,branch:RAMA,author:YO,committer:YO})}))}};
+  aviso('Edición activada: tus cambios se guardan solos. <a href="#activar">Opciones</a>');
+  const escucha=o=>{oyen.push(o);const s=o.lee();o.j=JSON.stringify(s);o.f(o.id?{data:()=>s&&clon(s)}:vista(s))};
+  return{collection:c=>({onSnapshot:f=>escucha({f,lee:()=>R[c]})}),doc:p=>{const[c,id]=p.split('/');return{onSnapshot:f=>escucha({f,id,lee:()=>R[c][id]}),set:d=>op('set',p,d),update:d=>op('update',p,d),delete:()=>op('delete',p)}}};
+}
+/* Pantalla para activar la edición en este dispositivo */
+function activar(){
+  if(window.claude){location.hash='inicio';return}
+  const ya=!!lee('crochet-llave',''),u='https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({name:'Bitacora crochet '+new Date().toISOString().slice(0,10),description:'Para guardar cambios en mi bitacora',target_name:'guillerminajoaquin05',expires_in:'365',contents:'write'});
+  app.innerHTML=back+`<form class="in" id="form" novalidate><h1>Editar en este dispositivo</h1>
+  ${ya?'<p class="note">Este dispositivo ya tiene una llave guardada.</p>':''}
+  <p>Se hace una sola vez en cada celular o compu. Después, todo lo que agregues, edites o marques se guarda solo.</p>
+  <ol class="pasos"><li><a href="${esc(u)}" target="_blank" rel="noopener">Crea tu llave en GitHub</a>, con tu cuenta.</li><li>En «Repository access» elige «Only select repositories» y marca <b>bitacora-crochet</b>.</li><li>En los permisos, revisa que «Contents» diga «Read and write».</li><li>Toca «Generate token», copia la llave y pégala aquí.</li></ol>
+  <div class="f"><label for="llave">Tu llave</label><input type="password" id="llave" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div>
+  <p class="hint">Quien tenga esta llave puede cambiar tu bitácora. No se la pases a nadie ni la uses en un dispositivo prestado. Queda guardada solo aquí.</p>
+  <p class="err" id="saveE" role="alert" hidden></p><div class="save"><button class="btn" id="save">Activar la edición</button>${ya?'<button type="button" class="btn line" id="saca">Quitar la llave de aquí</button>':''}</div></form>`;
+  if(ya)$('saca').onclick=()=>{localStorage.removeItem('crochet-llave');location.hash='inicio';location.reload()};
+  $('form').onsubmit=async e=>{
+    e.preventDefault();const k=$('llave').value.trim();if(!k)return fail('Pega la llave que copiaste de GitHub.');
+    if(!/^(github_pat_|ghp_)\w+$/.test(k))return fail('Eso no parece una llave de GitHub. Empieza con github_pat_.');
+    $('save').disabled=true;$('save').textContent='Comprobando…';$('saveE').hidden=true;
+    try{ // guardar de verdad es la única prueba segura; de paso sube el avance que había en este dispositivo
+      const j=await gh(ARCH,{},k),D=entera(JSON.parse(de64(j.content)));for(const[id,p]of Object.entries(lee('crochet-avance-local',{})))if(D.projects[id])D.progress[id]=join(p,D.progress[id]);
+      await manda(ARCH,a64(new TextEncoder().encode(JSON.stringify({...D,activado:Date.now()},null,1))),j.sha,'Activar la edición',k);
+      localStorage.setItem('crochet-llave',JSON.stringify(k));localStorage.removeItem('crochet-avance-local');location.hash='inicio';location.reload();
+    }catch(e){if(!$('save'))return;$('save').disabled=false;$('save').textContent='Activar la edición';
+      fail(e.status===401?'GitHub no reconoce esa llave. Cópiala de nuevo, completa.':e.code==='llave'?'La llave no tiene permiso para guardar. Revisa que hayas elegido bitacora-crochet y «Contents: Read and write».':'No se pudo comprobar la llave. Revisa tu conexión y vuelve a intentarlo.')}
+  };
 }
 async function connect(){
   const slow=setTimeout(()=>{if(state==='loading'){state='slow';refresh()}},10000);
