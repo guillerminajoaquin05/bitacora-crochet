@@ -1204,6 +1204,143 @@
          "updatedAt": 1798293900004,
          "yarns": "Unos 250 g de hilo de grosor 2 o 3, más o menos según el rendimiento"
       },
+      "sombrerocuadros": {
+         "category": "Accesorios",
+         "createdAt": 1798494062000,
+         "hook": "4 mm",
+         "links": "https://www.youtube.com/watch?v=9SbXxzd7Exw",
+         "name": "Sombrero a cuadros",
+         "notes": "Abreviaturas: pb = punto bajo, aum = aumento (2 pb en el mismo punto), dism = disminución, pr = punto raso. El número al final de cada vuelta son los puntos que tienes que tener.\n\nCada vuelta se cierra con 1 pr en el primer punto.\n\nDisminución de este video: saltea 1 punto y teje 1 pb en el siguiente.\n\nHebra de atrás o de adelante: cada punto se ve desde arriba como una V. La de adelante es la que está de tu lado, y la de atrás, la del otro.\n\nEl video hace rayas, no cuadros: usa 2 colores y cambia en cada vuelta. La forma del sombrero es la misma.\n\nIdea para los cuadros de la foto (no sale en el video, pruébala en una muestra):\n- Copa: toda en amarillo.\n- Líneas rojas: 1 vuelta entera en rojo cada 4 vueltas, más o menos, y la última del ala.\n- Franjas celestes: en las vueltas amarillas, teje 2 pb celestes cada 4 amarillos, siempre en el mismo lugar. Lleva el color que no usas por dentro de los puntos. Donde haya aumentos o disminuciones, acomoda la cuenta en los amarillos.\n\nTalle: pruébatelo en el cuerpo del sombrero. Si te queda justo, haz menos disminuciones, pero entonces cambia la cuenta del ala.\n\nEl video está en inglés y dura 21 minutos. Su autora también vende el patrón escrito; el enlace está en la descripción del video.",
+         "other": "Marcador de puntos (útil para no perder el inicio de la vuelta)\nAguja lanera y tijeras",
+         "parts": [
+            {
+               "id": "copa",
+               "steps": [
+                  {
+                     "id": "a1",
+                     "t": "V1: anillo mágico con 6 pb. Tira del hilo para cerrarlo (6) (1:12)"
+                  },
+                  {
+                     "id": "a2",
+                     "t": "V2: 1 aum en cada punto (12) (2:29)"
+                  },
+                  {
+                     "id": "a3",
+                     "t": "V3: cambia de color. (1 aum, 1 pb) x 6 (18) (3:56)"
+                  },
+                  {
+                     "id": "a4",
+                     "t": "V4: (1 aum, 2 pb) x 6 (24) (4:59)"
+                  },
+                  {
+                     "id": "a5",
+                     "t": "V5: (1 aum, 3 pb) x 6 (30) (6:07)"
+                  },
+                  {
+                     "id": "a6",
+                     "t": "V6: 3 pb, (1 aum, 4 pb) x 5, 1 aum, 1 pb (36) (6:43)"
+                  },
+                  {
+                     "id": "a7",
+                     "t": "V7: (1 aum, 5 pb) x 6 (42) (7:37)"
+                  },
+                  {
+                     "id": "a8",
+                     "t": "V8: 4 pb, (1 aum, 6 pb) x 5, 1 aum, 2 pb (48) (8:02)"
+                  },
+                  {
+                     "id": "a9",
+                     "t": "V9: (1 aum, 7 pb) x 6 (54) (9:10)"
+                  },
+                  {
+                     "id": "a10",
+                     "t": "V10: 5 pb, (1 aum, 8 pb) x 5, 1 aum, 3 pb (60) (9:26)"
+                  }
+               ],
+               "title": "Copa"
+            },
+            {
+               "id": "cuerpo",
+               "steps": [
+                  {
+                     "id": "b1",
+                     "t": "V11: 1 pb en cada punto, solo en la hebra de atrás, para que doble hacia abajo (60) (10:21)"
+                  },
+                  {
+                     "id": "b2",
+                     "t": "V12 a V21: 1 pb en cada punto, en las dos hebras (60) (11:32)"
+                  },
+                  {
+                     "id": "b3",
+                     "t": "Pruébatelo: tiene que llegar a unos 2,5 cm por encima de las cejas (11:39)"
+                  },
+                  {
+                     "id": "b4",
+                     "t": "V22 a V26: 1 dism cerca del inicio y 1 pb en cada punto. Baja 1 punto por vuelta (55) (12:13)"
+                  }
+               ],
+               "title": "Cuerpo"
+            },
+            {
+               "id": "ala",
+               "steps": [
+                  {
+                     "id": "c1",
+                     "t": "V27, hebra de adelante: 4 pb, 1 aum, (10 pb, 1 aum) x 4, 6 pb (60) (12:56)"
+                  },
+                  {
+                     "id": "c2",
+                     "t": "V28: (1 aum, 11 pb) x 5 (65) (14:32)"
+                  },
+                  {
+                     "id": "c3",
+                     "t": "V29, hebra de adelante: 6 pb, (1 aum, 12 pb) x 4, 1 aum, 6 pb (70) (14:56)"
+                  },
+                  {
+                     "id": "c4",
+                     "t": "V30 y V31: 1 pb en cada punto (70) (15:53)"
+                  },
+                  {
+                     "id": "c5",
+                     "t": "V32: (1 aum, 13 pb) x 5 (75) (16:40)"
+                  },
+                  {
+                     "id": "c6",
+                     "t": "V33: 8 pb, (1 aum, 14 pb) x 4, 1 aum, 6 pb (80) (17:18)"
+                  },
+                  {
+                     "id": "c7",
+                     "t": "V34, hebra de adelante: 1 pb en cada punto (80) (18:09)"
+                  },
+                  {
+                     "id": "c8",
+                     "t": "V35: 1 pb en cada punto, sin cambiar de color (80) (18:40)"
+                  }
+               ],
+               "title": "Ala"
+            },
+            {
+               "id": "fin",
+               "steps": [
+                  {
+                     "id": "d1",
+                     "t": "Cierra con 1 pr, corta y pasa el hilo por el lazo (19:02)"
+                  },
+                  {
+                     "id": "d2",
+                     "t": "Esconde los hilos por dentro y ajústalos bien (19:24)"
+                  }
+               ],
+               "title": "Terminar"
+            }
+         ],
+         "photo": "sombrerocuadros1.jpg",
+         "photos": [
+            "sombrerocuadros1.jpg"
+         ],
+         "updatedAt": 1798494062000,
+         "yarns": "Unos 220 m de algodón de grosor medio. En el video: Lily Sugar'n Cream en 2 colores\nEn la foto: amarillo, rojo y celeste"
+      },
       "topflores1": {
          "category": "Ropa",
          "createdAt": 1798292649001,
