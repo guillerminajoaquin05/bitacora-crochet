@@ -170,6 +170,138 @@
          "updatedAt": 1798293484000,
          "yarns": "100 % algodón: un color para la red, crudo para dos cordones"
       },
+      "bolsoscrunchie": {
+         "category": "Bolsos",
+         "createdAt": 1798494192000,
+         "hook": "Con dos agujas: 5 mm. A crochet: gancho de 4 mm",
+         "links": "https://www.youtube.com/watch?v=WMV0gejoIfg\nhttps://www.youtube.com/watch?v=KKyLwENi2OY\nhttps://www.loupystudio.co.uk/product/scrunchie-bag-crochet\nhttps://www.loupystudio.co.uk/product/scrunchie_bag_pattern",
+         "name": "Bolso scrunchie a rayas",
+         "notes": "IMPORTANTE: los dos videos lo tejen con dos agujas, no a crochet, y no dicen cuántos puntos lleva. Esos números están en el patrón pago de Loupy Studio (4,50 libras cada versión).\n\nHay un patrón a crochet y otro con dos agujas: son el tercer y el cuarto enlace. El de la primera foto parece a crochet, y el verde y marrón, con dos agujas.\n\nLos pasos de aquí explican el orden y la técnica con dos agujas. Sirven para entender cómo se arma, pero para tejerlo necesitas las cantidades del patrón.\n\nCómo es: una sola pieza plana y larga. Empieza angosta (la correa), se ensancha hasta el medio y se vuelve a angostar. Después se cose y se frunce con el cordón.\n\nA crochet cambia el final: primero se cose, después se teje un borde alrededor de la abertura y por ahí se pasa el cordón.\n\nTamaño: el segundo video lo hace más grande, para llevarlo cruzado. Suma 6 veces más de aumentos, usa agujas de 5,5 mm y pesa 320 g.\n\nMinutos: los que no aclaran son del primer video, en inglés, de 22 minutos. El segundo está en coreano, con subtítulos en inglés, y dura 23.",
+         "other": "Cordón, cinta o elástico: 2 m con dos agujas, de 2,5 a 4 m a crochet\nTope para el cordón (opcional)\nMarcadores de puntos\nAguja lanera y tijeras\nGancho y un resto de lana para el montaje provisional",
+         "parts": [
+            {
+               "id": "correa",
+               "steps": [
+                  {
+                     "id": "a1",
+                     "t": "Monta los puntos de forma provisional: teje una cadena con otra lana y levanta los puntos por el lado de los bultitos (2:24)"
+                  },
+                  {
+                     "id": "a2",
+                     "t": "Teje las filas impares al derecho y las pares al revés (3:28)"
+                  },
+                  {
+                     "id": "a3",
+                     "t": "Cambia de color cada 2 filas. Ajusta el hilo al cambiar para que no quede flojo (3:56)"
+                  },
+                  {
+                     "id": "a4",
+                     "t": "Sigue recto hasta el largo de correa que indica el patrón"
+                  }
+               ],
+               "title": "Primera correa"
+            },
+            {
+               "id": "ensanchar",
+               "steps": [
+                  {
+                     "id": "b1",
+                     "t": "Aumenta en las filas al derecho: uno inclinado a la izquierda y otro a la derecha. Marca el lugar (5:12)"
+                  },
+                  {
+                     "id": "b2",
+                     "t": "Teje las filas pares al revés, sin aumentar (5:50)"
+                  },
+                  {
+                     "id": "b3",
+                     "t": "Cuenta los puntos seguido: es fácil perderse en esta parte (segundo video, 7:20)"
+                  }
+               ],
+               "title": "Ensanchar"
+            },
+            {
+               "id": "cuerpo",
+               "steps": [
+                  {
+                     "id": "c1",
+                     "t": "Agrega puntos en las dos orillas para el cordón tejido (i-cord), que forma el canal (6:48)"
+                  },
+                  {
+                     "id": "c2",
+                     "t": "Filas al derecho: teje también los puntos de las orillas (7:17)"
+                  },
+                  {
+                     "id": "c3",
+                     "t": "Filas al revés: pasa esos puntos sin tejer y ajusta el hilo (7:52)"
+                  },
+                  {
+                     "id": "c4",
+                     "t": "Sigue aumentando hasta la mitad del bolso"
+                  },
+                  {
+                     "id": "c5",
+                     "t": "Desde la mitad, disminuye al mismo ritmo con que aumentaste (segundo video, 11:25)"
+                  },
+                  {
+                     "id": "c6",
+                     "t": "Cierra los puntos del canal en cada orilla y deja 1. En la fila siguiente, téjelo junto con el de al lado (10:48)"
+                  }
+               ],
+               "title": "Cuerpo con canal"
+            },
+            {
+               "id": "final",
+               "steps": [
+                  {
+                     "id": "d1",
+                     "t": "Termina las disminuciones, igual que del otro lado (13:46)"
+                  },
+                  {
+                     "id": "d2",
+                     "t": "Teje la correa recta, del mismo largo que la primera"
+                  }
+               ],
+               "title": "Segunda correa"
+            },
+            {
+               "id": "armar",
+               "steps": [
+                  {
+                     "id": "e1",
+                     "t": "Pasa a una aguja los puntos del montaje provisional (14:13)"
+                  },
+                  {
+                     "id": "e2",
+                     "t": "Une las dos puntas de la correa con costura invisible (15:39)"
+                  },
+                  {
+                     "id": "e3",
+                     "t": "Cose los lados haciendo coincidir las rayas, hasta llegar al agujero del canal (18:40)"
+                  },
+                  {
+                     "id": "e4",
+                     "t": "Esconde los hilos (19:52)"
+                  },
+                  {
+                     "id": "e5",
+                     "t": "Pasa el cordón o elástico por el canal. Uno solo: dos juntos se traban (19:59)"
+                  },
+                  {
+                     "id": "e6",
+                     "t": "Tira para fruncirlo y ponle el tope o haz un moño"
+                  }
+               ],
+               "title": "Armar el bolso"
+            }
+         ],
+         "photo": "bolsoscrunchie1.webp",
+         "photos": [
+            "bolsoscrunchie1.webp",
+            "bolsoscrunchie2.webp"
+         ],
+         "updatedAt": 1798494192000,
+         "yarns": "Con dos agujas: 2 colores de lana mediana (DK o Aran), al menos 75 g o 150 m de cada uno\nA crochet: unos 350 g de restos de lana, 175 g de tonos oscuros y 175 g de claros"
+      },
       "bolsotriang": {
          "category": "Bolsos",
          "createdAt": 1798293900001,
