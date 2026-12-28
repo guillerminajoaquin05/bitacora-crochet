@@ -1473,6 +1473,161 @@
          "updatedAt": 1798494062000,
          "yarns": "Unos 220 m de algodón de grosor medio. En el video: Lily Sugar'n Cream en 2 colores\nEn la foto: amarillo, rojo y celeste"
       },
+      "topdorado": {
+         "category": "Ropa",
+         "createdAt": 1798494274000,
+         "hook": "3 mm",
+         "links": "https://www.youtube.com/watch?v=fu2UwD7nkLg",
+         "name": "Top dorado con flecos",
+         "notes": "Abreviaturas: cad = cadena, pb = punto bajo, mpa = medio punto alto, pa = punto alto (o vareta).\n\nMedidas de cada mitad ya planchada (en el video los talles son P, M y G):\n- S: 30 cm de ancho, copa de 14 cm de alto\n- M: 33 cm de ancho, copa de 16 cm\n- L: 36 cm de ancho, copa de 18 cm\n\nSi dudas con el tamaño de la copa, hazla más chica: lo que falte se completa con el lateral.\n\nPara empezar cada fila: 1 pb y 1 cad en el primer punto. Cuentan como el primer punto, así que al volver teje también ahí. Si te lo salteas, la pieza se tuerce.\n\nPlanchado: el tejido sale duro y cede mucho. En el video, una mitad pasó de 23,5 a 30 cm. Mide siempre después de planchar. Prueba antes en una muestra, con poco calor, para no dañar el hilo.\n\nPuntas de los flecos: el Encanto no se sella con fuego, por eso usa esmalte. El cordoné sí se sella con encendedor. No juntes las dos cosas: el esmalte es inflamable. Usa la plancha de pelo antes del esmalte, no después.\n\nEl video está en portugués y dura 28 minutos.",
+         "other": "Pegamento de silicona líquida\nEsmalte transparente para uñas\nPlancha y rociador con agua\nPlancha de pelo (opcional)\nCinta métrica, marcadores, aguja lanera y tijeras\nUn cuaderno, para medir los flecos",
+         "parts": [
+            {
+               "id": "copa",
+               "steps": [
+                  {
+                     "id": "a1",
+                     "t": "Teje 16 cad para S o M, o 18 para L (3:31)"
+                  },
+                  {
+                     "id": "a2",
+                     "t": "F1: 1 mpa en la tercera cad desde el gancho y en cada una hasta el final (4:24)"
+                  },
+                  {
+                     "id": "a3",
+                     "t": "F2: gira. 1 mpa en cada punto hasta el penúltimo (4:51)"
+                  },
+                  {
+                     "id": "a4",
+                     "t": "En el hueco del final: 4 mpa, pon un marcador en el último y teje 4 mpa más. Ahí se forma la curva (5:15)"
+                  },
+                  {
+                     "id": "a5",
+                     "t": "Sigue por el otro lado con 1 mpa en cada punto (6:42)"
+                  },
+                  {
+                     "id": "a6",
+                     "t": "F3: gira. 1 mpa en cada punto. En los 2 puntos del medio de la curva, 3 mpa en cada uno (7:05)"
+                  },
+                  {
+                     "id": "a7",
+                     "t": "F4: igual que la F3. Los 2 puntos del medio son los centros de los 2 grupos de la curva (9:40)"
+                  },
+                  {
+                     "id": "a8",
+                     "t": "Repite hasta tener, sin contar la central, 8 filas a cada lado para S, 10 para M o 12 para L (13:30)"
+                  },
+                  {
+                     "id": "a9",
+                     "t": "Plancha la copa con un poco de agua, estirándola, y mide el alto (11:49)"
+                  }
+               ],
+               "title": "Copa (haz 2)"
+            },
+            {
+               "id": "lateral",
+               "steps": [
+                  {
+                     "id": "b1",
+                     "t": "Por el borde recto: 2 pa en una fila y 1 pa en la siguiente, alternando hasta el final (14:26)"
+                  },
+                  {
+                     "id": "b2",
+                     "t": "Cuenta los puntos: las 2 mitades tienen que tener los mismos (16:06)"
+                  },
+                  {
+                     "id": "b3",
+                     "t": "Teje filas de 1 pa en cada punto hasta el ancho de tu talle. En S son 9 en total (16:28)"
+                  },
+                  {
+                     "id": "b4",
+                     "t": "Última fila, de mpa: deja 4 huecos, uno en cada punta y 2 repartidos. Hueco: 1 cad y saltea 1 punto (18:21)"
+                  },
+                  {
+                     "id": "b5",
+                     "t": "Haz 1 cad, corta el hilo y remata (19:37)"
+                  }
+               ],
+               "title": "Lateral (en cada copa)"
+            },
+            {
+               "id": "unir",
+               "steps": [
+                  {
+                     "id": "c1",
+                     "t": "Enfrenta las 2 mitades y únelas en el centro con 8 pb, tomando los mismos puntos de cada lado (19:45)"
+                  },
+                  {
+                     "id": "c2",
+                     "t": "Esconde todos los hilos antes de poner los flecos (20:47)"
+                  },
+                  {
+                     "id": "c3",
+                     "t": "Plancha la pieza entera (20:55)"
+                  }
+               ],
+               "title": "Unir"
+            },
+            {
+               "id": "flecos",
+               "steps": [
+                  {
+                     "id": "d1",
+                     "t": "Enrolla el hilo en un cuaderno y corta de un solo lado. Cada hebra mide el doble que el fleco (21:09)"
+                  },
+                  {
+                     "id": "d2",
+                     "t": "Dobla 1 o 2 hebras, mete el lazo en un punto del borde de abajo y pasa las puntas por dentro (22:11)"
+                  },
+                  {
+                     "id": "d3",
+                     "t": "Repite en cada punto de las copas. En el lateral no van flecos (23:17)"
+                  },
+                  {
+                     "id": "d4",
+                     "t": "Pon muy poco pegamento en cada nudo y ajústalo (23:36)"
+                  },
+                  {
+                     "id": "d5",
+                     "t": "Alisa los flecos con la plancha de pelo tibia y empareja las puntas (24:22)"
+                  },
+                  {
+                     "id": "d6",
+                     "t": "Pasa esmalte transparente por las puntas y deja secar (25:52)"
+                  }
+               ],
+               "title": "Flecos"
+            },
+            {
+               "id": "tiras",
+               "steps": [
+                  {
+                     "id": "e1",
+                     "t": "Teje un cordón de cad de 1,80 m para la espalda (26:50)"
+                  },
+                  {
+                     "id": "e2",
+                     "t": "Crúzalo por los huecos de los laterales, de arriba hacia abajo (27:04)"
+                  },
+                  {
+                     "id": "e3",
+                     "t": "Teje otro cordón para el cuello y pásalo por el centro de adelante (27:36)"
+                  },
+                  {
+                     "id": "e4",
+                     "t": "Haz un nudo en cada punta, corta y pon una gota de pegamento (27:19)"
+                  }
+               ],
+               "title": "Tiras"
+            }
+         ],
+         "photo": "topdorado1.webp",
+         "photos": [
+            "topdorado1.webp"
+         ],
+         "updatedAt": 1798494274000,
+         "yarns": "Hilo brillante y liso. En el video: Encanto, 2 ovillos para S o M y 3 para L\nTambién sirve Encanto Slim o cordoné triple\nEn la foto: dorado"
+      },
       "topflores1": {
          "category": "Ropa",
          "createdAt": 1798292649001,
