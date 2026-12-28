@@ -223,14 +223,14 @@ dialog::backdrop{background:#1d0f0ab0}
 @media(max-width:800px){.proj{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:20px}.side{display:contents}.shots{order:-2}.main{order:-1}}
 @media(prefers-reduced-motion:reduce){.mural .s{transition:none}}
 @media(max-width:420px){.count .in{gap:9px}.count .num{min-width:104px;font-size:20px}}
-/* ---------- con vida: telas, hilo y movimiento ---------- */
-.c0{--hilo:#1f55c9;--t:repeating-linear-gradient(90deg,#d9222f80 0 42px,#0000 42px 84px),repeating-linear-gradient(#d9222f80 0 42px,#0000 42px 84px),linear-gradient(#fdf1da,#fdf1da)}
-.c1{--hilo:#d3202c;--t:repeating-linear-gradient(90deg,#e8b93c 0 34px,#fbeccb 34px 46px,#7fb08d 46px 70px,#fbeccb 70px 82px,#8ea6d6 82px 122px,#fbeccb 122px 134px,#f0a3ba 134px 164px,#fbeccb 164px 176px)}
-.c2{--hilo:#1c7f86;--t:repeating-linear-gradient(90deg,#e2502880 0 26px,#0000 26px 64px,#ffe27a90 64px 78px,#0000 78px 116px),repeating-linear-gradient(#e2502880 0 26px,#0000 26px 64px,#ffe27a90 64px 78px,#0000 78px 116px),linear-gradient(#f8a93a,#f8a93a)}
-.c3{--hilo:#d3202c;--t:repeating-linear-gradient(90deg,#f9f3e4 0 30px,#86b3df 30px 62px)}
-.c4{--hilo:#2f6b45;--t:repeating-linear-gradient(90deg,#c9758a70 0 40px,#0000 40px 84px),repeating-linear-gradient(#7f9ccb80 0 34px,#0000 34px 84px),linear-gradient(#f8e6d6,#f8e6d6)}
-.c5{--hilo:#1f55c9;--t:radial-gradient(circle at 26px 26px,#fff 10px,#0000 10.8px) 0 0/52px 52px,radial-gradient(circle at 26px 26px,#fff 10px,#0000 10.8px) 26px 26px/52px 52px,linear-gradient(#f58abb,#f58abb)}
-.c6{--hilo:#d3202c;--t:repeating-linear-gradient(90deg,#9cc77c 0 26px,#b9db98 26px 52px)}
+/* ---------- con vida: telas y movimiento ---------- */
+.c0{--t:repeating-linear-gradient(90deg,#d9222f80 0 42px,#0000 42px 84px),repeating-linear-gradient(#d9222f80 0 42px,#0000 42px 84px),linear-gradient(#fdf1da,#fdf1da)}
+.c1{--t:repeating-linear-gradient(90deg,#e8b93c 0 34px,#fbeccb 34px 46px,#7fb08d 46px 70px,#fbeccb 70px 82px,#8ea6d6 82px 122px,#fbeccb 122px 134px,#f0a3ba 134px 164px,#fbeccb 164px 176px)}
+.c2{--t:repeating-linear-gradient(90deg,#e2502880 0 26px,#0000 26px 64px,#ffe27a90 64px 78px,#0000 78px 116px),repeating-linear-gradient(#e2502880 0 26px,#0000 26px 64px,#ffe27a90 64px 78px,#0000 78px 116px),linear-gradient(#f8a93a,#f8a93a)}
+.c3{--t:repeating-linear-gradient(90deg,#f9f3e4 0 30px,#86b3df 30px 62px)}
+.c4{--t:repeating-linear-gradient(90deg,#c9758a70 0 40px,#0000 40px 84px),repeating-linear-gradient(#7f9ccb80 0 34px,#0000 34px 84px),linear-gradient(#f8e6d6,#f8e6d6)}
+.c5{--t:radial-gradient(circle at 26px 26px,#fff 10px,#0000 10.8px) 0 0/52px 52px,radial-gradient(circle at 26px 26px,#fff 10px,#0000 10.8px) 26px 26px/52px 52px,linear-gradient(#f58abb,#f58abb)}
+.c6{--t:repeating-linear-gradient(90deg,#9cc77c 0 26px,#b9db98 26px 52px)}
 .cork{position:relative;isolation:isolate}
 .desk{align-items:start}
 @media(min-width:861px){.side1{position:sticky;top:0;height:100vh;}}
@@ -243,20 +243,32 @@ dialog::backdrop{background:#1d0f0ab0}
 .cork .tools input{background:#fffaf0;color:#33190f;border-color:#33190f;border-radius:24px;padding-inline:20px}.cork .tools input::placeholder{color:#7a5a48;opacity:1}
 .board{position:relative}.ob{transform:rotate(calc(var(--r,0deg) + var(--sw,0) * var(--k,1) * 1deg));transform-origin:50% 0}
 .it:nth-child(3n){--k:.6}.it:nth-child(4n+1){--k:1.35}.it:nth-child(5n+2){--k:-.7}
-#hilo{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
-#hilo .z{fill:none;stroke:#0000003d;stroke-width:5;stroke-linecap:round;transform:translate(1px,4px)}
-#hilo .h{fill:none;stroke:var(--hilo);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
-#hilo .o{--c:var(--hilo)}
 .cal h3{font-size:clamp(18px,1.9vw,25px);overflow-wrap:normal;white-space:nowrap;gap:8px;padding-inline:10px}.cal h3 svg{width:42px}
 .estampa{background:linear-gradient(light-dark(#fffaf066,#1a130f59),light-dark(#fffaf066,#1a130f59)),var(--t);background-attachment:scroll}
 .estampa .acts .btn.line{background:var(--card)}.estampa .side>section{background:var(--card);border-radius:12px;padding:18px 20px}
-@media(max-width:560px){.cal h3{font-size:17px}.cal h3 svg{width:32px}.mural h1>b{-webkit-text-stroke-width:10px}#hilo .h{stroke-width:4}}
+@media(max-width:560px){.cal h3{font-size:17px}.cal h3 svg{width:32px}.mural h1>b{-webkit-text-stroke-width:10px}}
+/* ---------- vinilo de la columna ---------- */
+.vin{display:grid;gap:10px;justify-items:center;text-align:center;color:#33190f;background:#e9a23b;border-radius:18px;padding:14px 12px 12px;box-shadow:0 3px 8px #0005}
+.vin a{color:inherit;text-decoration:none;display:grid;gap:10px;justify-items:center;border-radius:12px;min-width:0;max-width:100%}
+.vin .plato{position:relative;width:138px;display:block}
+.vin .disco{display:block;width:100%;filter:drop-shadow(0 3px 3px #0006)}
+.vin .gira{transform-origin:0 0;animation:gira 5s linear infinite}
+@keyframes gira{to{transform:rotate(1turn)}}
+.vin b{display:block;font:400 18px/1.15 Caprasimo,Georgia,serif;overflow-wrap:anywhere}
+.vin small{display:block;font-size:15px;margin-top:3px;overflow-wrap:anywhere}
+.vin button{font:inherit;font-size:14px;font-weight:700;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:6px 10px;min-height:32px;cursor:pointer}
+.vin :focus-visible{outline:3px solid #33190f;outline-offset:2px}
+.copia .vin button{display:none}
+@media(min-width:861px){.side1{height:auto;min-height:100vh;top:auto;bottom:0;align-self:end}}
+@media(max-width:860px){.vin{order:1;grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;justify-items:start;text-align:left;padding:10px 14px}.vin a{grid-template-columns:84px minmax(0,1fr);align-items:center;gap:14px}.vin .plato{width:84px}}
+@media(prefers-reduced-motion:reduce){.vin .gira{animation:none}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="toast" role="status" hidden></div>
 <dialog id="ask"><h2 id="askT"></h2><p id="askP" style="margin-top:10px"></p><div class="acts"><button class="btn" id="askY"></button><button class="btn line" id="askN">Cancelar</button></div></dialog>
+<dialog id="vinD"><form id="vinG" style="padding:0;gap:16px" novalidate><h2>Cambiar canción</h2><div class="f"><label for="vinT">Canción</label><input type="text" id="vinT" maxlength="80" autocomplete="off"></div><div class="f"><label for="vinA">Artista</label><input type="text" id="vinA" maxlength="80" autocomplete="off"></div><p class="err" id="vinE" role="alert" hidden></p><div class="save"><button class="btn" id="vinY">Guardar canción</button><button type="button" class="btn line" id="vinN">Cancelar</button></div></form></dialog>
 <dialog id="pinD"><form id="pinG" style="padding:0;gap:16px" novalidate><h2>Pegar en el tablero</h2><div class="f"><label for="pinF">Imagen</label><p class="hint">Un disco, una película, un sticker. Las PNG sin fondo quedan recortadas.</p><input type="file" id="pinF" accept="image/*"></div><div class="f"><label for="pinT">O una nota</label><textarea id="pinT" maxlength="300"></textarea></div><p class="err" id="pinE" role="alert" hidden></p><div class="save"><button class="btn" id="pinY">Pegar</button><button type="button" class="btn line" id="pinN">Cancelar</button></div></form></dialog>
 <script>
 {
@@ -334,6 +346,7 @@ const boardRO=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
 
 function home(){
   app.innerHTML=`<div class="desk"><aside class="side1"><svg class="ck" id="ck" viewBox="-60 -60 120 120" role="img">${Array.from({length:12},(_,i)=>{const a=(i+1)*Math.PI/6;return`<text x="${(Math.sin(a)*46).toFixed(1)}" y="${(5-Math.cos(a)*46).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="#33190f">${i+1}</text>`}).join('')}<path id="hh" d="M0 5V-24" stroke="#33190f" stroke-width="6" stroke-linecap="round"/><path id="hm" d="M0 7V-37" stroke="#cf2f35" stroke-width="3.5" stroke-linecap="round"/><circle r="4.5" fill="#33190f"/></svg>
+  <section class="vin" id="vin" aria-label="Canción"></section>
   <div id="now"></div>
   <svg class="doodle" viewBox="0 0 200 215" role="img" aria-label="Dibujo de un ovillo que dice: una vuelta más y me duermo"><g class="hand" font-size="23" fill="#c0392b"><text x="16" y="38">Una vuelta</text><text x="42" y="68">más y me</text><text x="78" y="98">duermo</text></g><g transform="translate(74 152)">${yarnBall}${face}<path d="M-14 33v19h-9M14 33v19h9M-33 8l-17 10M33 6l17 -14" fill="none" stroke="#33190f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 20Q60 60 118 36" fill="none" stroke="#d8433f" stroke-width="3.5" stroke-linecap="round"/></g></svg></aside>
   <main class="cork"><header class="mural"><div id="mural"></div><h1 aria-label="Mi bitácora de crochet"><b>Mi bitácora de</b><span class="beads" aria-hidden="true"><svg viewBox="0 0 900 160" preserveAspectRatio="none"><path d="M-300 60C-80 0 60 190 190 110S330 74 450 80s150 20 260 6 60-80 20-70 10 90 120 60 180-60 400 0" fill="none" stroke="#c9302f" stroke-width="3.5" vector-effect="non-scaling-stroke"/></svg>${[...'CROCHET'].map((c,i)=>`<i style="--t:${[-9,6,-4,10,-7,5,12][i]}deg;--d:${[6,1,-2,-3,-1,2,7][i]}px">${c}</i>`).join('')}</span></h1></header>
@@ -345,7 +358,7 @@ function home(){
   $('arr').onclick=()=>{editing=!editing;list()};
   $('undoD').onclick=()=>saveHidden([]);
   $('list').onclick=$('mural').onclick=boardClick;
-  enhebra();clock();list();
+  enhebra();clock();vinilo();list();
 }
 const KIND=['k0','k1','k2'],TILT=[-1.4,1.8,-2.2,1.2];
 function card(p,i){return`<div class="it w3"><div class="ob ${KIND[i%3]} ${i%3?'':'print'}" style="--r:${TILT[i%4]}deg"><a class="${i%3?'print':''}" style="color:inherit;text-decoration:none;display:block" href="#p-${esc(p.id)}"><div class="im">${picture(p)}</div><h3>${esc(p.name)}</h3>${p.category?`<p>${esc(p.category)}</p>`:''}</a></div></div>`}
@@ -691,18 +704,17 @@ async function show(){
   if(my===nav){disc?.remove();disc=null}
 }
 
-/* ---------- con vida: hilo y movimiento ---------- */
+/* ---------- con vida: movimiento ---------- */
 const nTela=c=>Math.max(0,['',...new Set(projects.map(p=>p.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).indexOf(c||''))%7;
 /* Un solo reloj para todo; se apaga cuando nada se mueve */
-let corre=0,antes=0,yPrev=0,sw=0,vsw=0,hl=null,cu=null;
-const despierta=()=>{if(!corre&&!calm.matches&&$('list')){antes=performance.now();yPrev=scrollY;corre=requestAnimationFrame(paso)}};
+let corre=0,antes=0,yPrev=0,sw=0,vsw=0,cu=null;
+const despierta=()=>{if(!corre&&!calm.matches&&$('list')){antes=performance.now();corre=requestAnimationFrame(paso)}};
 function paso(t){
-  corre=0;if(!$('list'))return;const dt=Math.min(.034,(t-antes)/1000)||.016;antes=t;let vivo=false;
+  corre=0;if(!$('list'))return;const dt=Math.max(.008,Math.min(.034,(t-antes)/1000));antes=t;let vivo=false;
   // las fotos cuelgan de su chinche: al deslizar se hamacan
   const v=(scrollY-yPrev)/dt;yPrev=scrollY;vsw+=(Math.max(-2600,Math.min(2600,v))*.085-sw*95-vsw*6)*dt;sw+=vsw*dt;
   const b=app.querySelector('.board');if(Math.abs(sw)>.02||Math.abs(vsw)>.1){b?.style.setProperty('--sw',sw.toFixed(3));vivo=true}else if(sw){sw=vsw=0;b?.style.setProperty('--sw',0)}
   if(cu&&cuerda(dt,v))vivo=true;
-  if(hl&&rueda(dt))vivo=true;
   if(vivo||Math.abs(v)>1)corre=requestAnimationFrame(paso);
 }
 addEventListener('scroll',()=>despierta(),{passive:true});
@@ -728,29 +740,6 @@ function cuerda(dt,v){
   if(e<.4)p.forEach(q=>q.y=q.v=0);
   p.forEach(q=>q.e.style.translate=`0 ${(q.d+q.y).toFixed(2)}px`);dibujaCuerda();return e>=.4;
 }
-/* El hilo pasa de chinche en chinche y se va desenrollando al bajar */
-function tiende(){
-  const co=app.querySelector('.cork'),L=$('list');if(!co||!L)return;
-  let s=$('hilo');if(!s){co.insertAdjacentHTML('beforeend',`<svg id="hilo" aria-hidden="true"><path class="z"/><path class="h"/><g class="o"><circle r="24" cx="2" cy="5" fill="#0000003d"/><g class="g"><circle r="24" style="fill:var(--hilo)"/><g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"><path d="M-22 -8Q0 -27 20 -13M-23 1Q-3 -20 23 -4M-7 23Q-24 6 -16 -18M2 24Q-16 6 -7 -23M10 22Q24 10 18 -14"/></g></g><circle cx="-8" cy="1" r="3" fill="#fff"/><circle cx="8" cy="1" r="3" fill="#fff"/><path d="M-5 8Q0 12 5 8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg>`);s=$('hilo')}
-  s.setAttribute('class','c'+nTela(cat));
-  const r=co.getBoundingClientRect(),W=r.width;
-  const P=[...L.querySelectorAll('.it.w3>.ob')].filter(o=>o.querySelector('a')).map(o=>{const b=o.parentElement.getBoundingClientRect();return[b.left-r.left+b.width/2,b.top-r.top+(o.offsetTop-o.parentElement.offsetTop)+7]}).sort((a,b)=>a[1]-b[1]);
-  s.style.display=P.length?'':'none';if(!P.length){hl=null;return}
-  const f=app.querySelector('.foot').getBoundingClientRect(),fin=[W-60,f.top-r.top+(f.height>70?-34:22)];
-  let q=[W+30,P[0][1]-70],d=`M${q}`;
-  for(const p of [...P,fin]){const dx=p[0]-q[0],dy=p[1]-q[1],c=Math.min(70,26+Math.abs(dx)*.12);d+=`C${q[0]+dx*.3} ${q[1]+dy*.2+c} ${q[0]+dx*.7} ${p[1]-dy*.2+c*(dy>200?-.4:.9)} ${p}`;q=p}
-  const h=s.querySelector('.h');h.setAttribute("d",d);const z=s.querySelector(".z");z.setAttribute("d",d);const T=h.getTotalLength(),N=Math.min(700,Math.ceil(T/18)),ys=[];let m=-1e9;
-  for(let i=0;i<=N;i++)ys.push(m=Math.max(m,h.getPointAtLength(T*i/N).y));
-  h.style.strokeDasharray=z.style.strokeDasharray=T+" "+T;const a=hl;hl={s,h,z,T,N,ys,l:calm.matches?T:Math.min(a?.l??0,T),o:s.querySelector('.o'),g:s.querySelector('.g'),co};
-  pinta();despierta();if(!calm.matches&&!corre)corre=requestAnimationFrame(paso);
-}
-function pinta(){const p=hl.h.getPointAtLength(hl.l);hl.h.style.strokeDashoffset=hl.z.style.strokeDashoffset=hl.T-hl.l;hl.o.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);hl.g.setAttribute('transform',`rotate(${(hl.l/24*57.3*.35%360).toFixed(1)})`)}
-function rueda(dt){
-  if(!hl.s.isConnected)return false;const top=hl.co.getBoundingClientRect().top,fondo=scrollY+innerHeight>=document.documentElement.scrollHeight-60,y=innerHeight*.66-top;
-  let i=0;if(fondo)i=hl.N;else{let a=0,b=hl.N;while(a<b){const m=(a+b+1)>>1;if(hl.ys[m]<=y)a=m;else b=m-1}i=a}
-  const g=hl.T*i/hl.N,df=g-hl.l;if(Math.abs(df)<.8)return false;
-  hl.l+=df*Math.min(1,dt*4.2);pinta();return true;
-}
 /* Los stickers se pueden cambiar de lugar con el mouse, y de a ratos uno hace lo suyo */
 const LUG='crochet-lugares';try{const g=JSON.parse(localStorage.getItem(LUG))||{};MURAL.forEach(m=>{if(g[m[0]])[m[2],m[3]]=g[m[0]]})}catch{}
 let arrastro=false;
@@ -769,12 +758,26 @@ document.addEventListener('pointerdown',e=>{
 });
 document.addEventListener('click',e=>{if(arrastro&&e.target.closest?.('.mural .s')){arrastro=false;e.stopPropagation();e.preventDefault()}},true);
 let turno=0;setInterval(()=>{const m=$('mural');if(!m||calm.matches||document.hidden||editing||scrollY>innerHeight*.7||$('ask').open||m.querySelector('.lleva'))return;const s=m.querySelectorAll('.s[data-n]');if(s.length)play(s[turno++*3%s.length])},3800);
-/* Cuando cambia el tamaño o cargan las fotos, el hilo se vuelve a tender */
-let tq=0;const retiende=()=>{clearTimeout(tq);tq=setTimeout(()=>{tiende();if(cu?.el.isConnected)dibujaCuerda()},120)};
+/* Cuando cambia el tamaño , la cuerda del título se acomoda */
+let tq=0;const retiende=()=>{clearTimeout(tq);tq=setTimeout(()=>{if(cu?.el.isConnected)dibujaCuerda()},120)};
 addEventListener('resize',retiende);const altoRO=new ResizeObserver(retiende);
 function viva(){altoRO.disconnect();const b=app.querySelector('.board');if(b){altoRO.observe(b);b.style.setProperty('--sw',sw.toFixed(3))}retiende()}
 /* El proyecto se abre sobre la tela de su carpeta */
 function estampa(){const p=route().startsWith('p-')&&find(route().slice(2)),on=!!p&&!!app.querySelector('.book,.proj');for(let i=0;i<7;i++)document.body.classList.remove('c'+i);document.body.classList.toggle('estampa',on);if(on)document.body.classList.add('c'+nTela(p.category))}
+
+/* ---------- vinilo de la columna ---------- */
+let cancion=null;const TEMA={titulo:'Weird Fishes / Arpeggi',artista:'Radiohead'};
+function vinilo(){
+  const el=$('vin');if(!el)return;const c=cancion?.titulo?cancion:TEMA,u='https://www.youtube.com/results?search_query='+encodeURIComponent(`${c.titulo} ${c.artista||''}`.trim());
+  el.innerHTML=`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="Escuchar ${esc(c.titulo)}${c.artista?' de '+esc(c.artista):''} en YouTube"><span class="plato"><svg class="disco" viewBox="-70 -70 140 140" aria-hidden="true"><g class="gira"><circle r="68" fill="#1b1716"/><g fill="none" stroke="#3b3331" stroke-width="1.2"><circle r="62"/><circle r="56"/><circle r="50"/><circle r="44"/><circle r="38"/><circle r="32"/></g><path d="M0 0L-26 -62A67 67 0 0 1 -4 -67ZM0 0L26 62A67 67 0 0 1 4 67Z" fill="#fff" opacity=".13"/><circle r="26" fill="#d8433f"/><circle r="22" fill="none" stroke="#fff6e4" stroke-width="1.6" stroke-dasharray="4 3"/><path transform="translate(0 9.5)" d="M0 -17l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z" fill="#f2b632"/><circle r="3.2" fill="#e9a23b"/></g></svg></span><span><b>${esc(c.titulo)}</b>${c.artista?`<small>${esc(c.artista)}</small>`:''}</span></a><button type="button" id="vinB">Cambiar canción</button>`;
+  $('vinB').onclick=()=>{$('vinT').value=c.titulo;$('vinA').value=c.artista||'';$('vinE').hidden=true;$('vinD').showModal()};
+}
+$('vinN').onclick=()=>$('vinD').close();
+$('vinG').onsubmit=async e=>{
+  e.preventDefault();const titulo=$('vinT').value.trim(),artista=$('vinA').value.trim(),fail=t=>{$('vinE').textContent=t;$('vinE').hidden=false};
+  if(!titulo){fail('Escribe el nombre de la canción.');$('vinT').focus();return}
+  $('vinY').disabled=true;try{await db.doc('board/cancion').set({titulo,artista});cancion={titulo,artista};vinilo();$('vinD').close();toast('Canción cambiada')}catch(x){fail(why(x))}finally{$('vinY').disabled=false}
+};
 
 /* ---------- navegación y datos ---------- */
 function swap(){
@@ -903,6 +906,7 @@ async function connect(){
     },dead);
     db.collection('pins').onSnapshot(s=>{pins=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(a.order||0)-(b.order||0));if($('list'))list()},()=>{});
     db.doc('board/main').onSnapshot(s=>{hidden=s.data()?.hidden||[];if($('list'))list()},()=>{});
+    db.doc('board/cancion').onSnapshot(s=>{cancion=s.data()||null;vinilo()},()=>{});
     db.collection('progress').onSnapshot(s=>{
       progress=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));
       if($('list'))list();else if(route().startsWith('p-')){const i=route().slice(2);paint(i);if(bookAt[i]==null&&app.querySelector('.book')&&!seen){turn(i,startPage(find(i)),true)}}
